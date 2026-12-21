@@ -265,9 +265,26 @@ main corrections concern framing and credit.
 * mathmining.xyz: byte-identical to the 04:21 snapshot.
 * GitHub: nothing new on #70 apart from this repository.
 
+## 2026-12-21 — submission A sent (about 13:20 UTC)
+
+* A status check at 13:00 UTC showed nothing new on #70 on any of the
+  sites.
+* Submission A (Theorems 5 and 1, Proposition 0 with credit, the repair to
+  Jones's proof, Theorem 3) was sent to erdosproblemaday.com as "a verified
+  partial result", with consent to publish. Receipt `UFX4PM`; if published,
+  it will be at https://erdosproblemaday.com/submission/ufx4pm.
+* The "what you checked" field states that Juan directed the work, reviewed
+  the documentation and spot-checked quoted passages against the source
+  PDFs, and that he did not check the mathematics himself.
+* Correction to earlier advice: since 6 October 2026 erdosproblems.com
+  accepts no posts. According to the erdosproblemaday guide, the route there
+  is a write-up emailed to T. Bloom.
+
 ## Next steps
 
-1. Juan: run CHECKS.md, write his part of the "what you checked" field and
-   send. Submission B is optional.
-2. Open: β = ω·2+2 (Jones 2018, Question 1) in either reading; see §5 of
+1. Submission B (Theorem 4, definable colourings) is filled in but not yet
+   sent.
+2. Wait for the verdict on A, which arrives by email, and answer any
+   referee questions.
+3. Open: β = ω·2+2 (Jones 2018, Question 1) in either reading; see §5 of
    `proof.md`.
