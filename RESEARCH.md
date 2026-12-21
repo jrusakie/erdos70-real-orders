@@ -214,10 +214,42 @@ repository. Findings:
 * Not checked: zbMATH and MathSciNet (unavailable), the full text of
   Komjáth's 2025 survey (paywalled), Chen–Galgon 2019 and Frick's 2009 thesis.
 
+## 2026-12-21 — second independent review
+
+A fresh agent, given only `proof.md` and the sources, returned ACCEPT WITH
+MINOR FIXES. It found no mathematical error and confirmed the gap in Jones's
+proof and the repair. Full report and resolution: `reviews/review-2.md`. The
+main corrections concern framing and credit.
+
+* **Theorem 1 by reflection.** Theorem 1 also follows from Proposition 0
+  after forcing Baumgartner's axiom (all ℵ₁-dense sets of reals isomorphic)
+  in an ω₁-preserving way, together with our Lemma 3. So for sets of reals
+  our proof is a direct proof, not the only route. Theorem 5 is where the
+  method is really needed: Countryman lines never become reversible, and
+  Aronszajn lines never gain uncountable separable suborders.
+* **The cut is Jones's.** Our Lemma 2 cut is the Erdős–Rado argument of
+  Jones 2018, Lemma 3.3 (Claim 3.3.2). We now credit it.
+* **Jones 2008 for general orders.** Jones 2008 already gives (ω·2+1, 4)³ and
+  (ω+m, n)³ for every non-special order, hence for all our classes. The new
+  cases are (ω·2, n)³ and (ω·2+1, n)³ with n ≥ 5.
+* **Theorem 4.** The triple case of the perfect-set theorem is Galvin's
+  (Notices AMS 1968), and the consequence may be folklore. The theorem now
+  also covers Lebesgue-measurable colourings.
+* **Jones's main theorem.** The gap is already in the proof of Jones's main
+  theorem (complete graph on ω₁), not only in our use of it.
+
+## 2026-12-21 — status check before publishing (04:21 UTC)
+
+* erdosproblems.com/70: Comments (0), Proof claims (0), nobody working on it.
+* erdosproblemaday.com: no published submission for #70. Submissions received
+  went from 570 to 577 since 04:01, with 200 published; the unpublished ones
+  cannot be seen.
+* mathmining.xyz: unchanged.
+* GitHub: nothing new. The only repositories are `nyapicom/erdos70-erdos-rado`
+  and an archive copy of it.
+
 ## Next steps
 
-1. Second independent review (fresh agent) of the revised `proof.md`, with
-   emphasis on Proposition 0, Theorems 4 and 5 and the repair of Jones's
-   proof.
-2. Re-check the status pages, publish the repository, and prepare the
-   submission text (category "A verified partial result").
+1. Publish the repository and fill in the links of the submission draft.
+2. Juan: run CHECKS.md, write his part of the "what you checked" field and
+   send. Submission B is optional.
