@@ -1,16 +1,38 @@
-# Erdős Problem #70 in the real-line reading: λ → (ω·2+1, n)³ for every n
+# Erdős Problem #70: (ω·2+1, n)³ for every uncountable set of reals and every real order, and every β for definable colourings
 
 Juan Rusakiewicz (@jrusakie), with AI assistance. 21 December 2026.
 
-**Status of this note.** This note gives a partial result. It does **not**
-settle Erdős Problem #70. It proves the case β ≤ ω·2+1, every n < ω, in the
-reading where 𝔠 is the order type of the real line. That case was open for
-n ≥ 5. After it, the open part of the problem is the same in both readings:
-β ≥ ω·2+2 and n ≥ 4.
+**Status of this note.** This note gives partial results. It does **not**
+settle Erdős Problem #70. We use the reading in which 𝔠 is the order type λ
+of the real line (§1).
 
-Separately, Theorem 4 shows that in the real-line reading the problem holds
-for every β and every n when the colouring has the Baire property, for
-instance when it is Borel.
+1. *The real line (Proposition 0).* λ → (β, n)³ for all n follows from
+   ω₁ → (β, N)³ for all N, by reflecting the line. With [Jo18] this gives
+   λ → (β, n)³ for every β ≤ ω·2+1 and every n < ω. This step is short. A Lean
+   formalisation of the same transfer for β ≤ ω·2, with Jones's theorem as a
+   hypothesis, has been public since November 2026 in the AI-agent repository
+   [OMA] (§2). That repository also states the case ω·2+1, without proof. We
+   know of no peer-reviewed source for either.
+2. *Every uncountable set of reals and every real order (Theorems 1 and 5).*
+   L → (ω·2+1, n)³ for every n < ω, for every uncountable X ⊆ ℝ and, more
+   generally, for every uncountable linear order L into which neither ω₁ nor
+   ω₁* embeds. Reflection is not available here. Theorem 5 is the class of
+   Erdős–Rado's Theorem 31 [ErRa56], the source of Problem #70, and it raises
+   their (ω+m, 4)³ to (ω·2+1, n)³. The new ingredients are Lemma 2 (an
+   agreement graph is simply wondrous, in ZFC), an absoluteness argument and,
+   for Theorem 5, the specialisation of an Aronszajn partition tree.
+3. *Definable colourings (Theorem 4).* In the real-line reading, #70 holds for
+   every countable β and every n when the colouring has the Baire property,
+   for instance when it is Borel.
+4. *Also:* a transfer principle (Theorem 3) and a characterisation of
+   uncountable sets of reals (Corollary 2′).
+5. *A repair.* §4.1 records a small gap in the published proof of
+   [Jo18, Proposition 4.3], which we use, and its repair, taken from [Jo08].
+   The statement of Proposition 4.3 is not affected.
+
+We have not found Theorems 1, 3, 4 or 5 stated in the literature. After this
+note, the part of #70 not covered by known results is the same in both
+readings: β ≥ ω·2+2 and n ≥ 4.
 
 **Labels.** Every step carries one of:
 
@@ -34,18 +56,24 @@ instance when it is Borel.
 numbers, β be any countable ordinal, and 2 ≤ n < ω. Is it true that
 𝔠 → (β, n)³₂?"
 
-**Reading R.** 𝔠 = λ, the order type of ℝ. This is the reading formalised in
-Formal Conjectures (`Erdos70.RealCardinalRamsey3`, `Erdos70.erdos_70`): "𝔠 is
-the order type of the real numbers with their usual order (written λ in
-[ErRa56])". It is also the historically faithful reading [C]:
+**Reading R.** 𝔠 = λ, the order type of ℝ.
 
-* Erdős's source [Er87, p. 223, Problem 3] says "c → (ω+n,4)³ is an old result
-  of Rado and myself".
-* That result is [ErRa56, Theorem 31], which concerns real orders. [Jo08,
-  p. 1823]: "Theorem 1 (P. Erdős and R. Rado, [2]). If L is a real order, then
-  L → (ω+m, 4)³ for each m<ω."
-* The ω₁-version was first proved in 1986. [Jo08, p. 1823]: "In particular,
-  this implies that ω₁ → (ω + m, 4)³ for all m<ω, a previously unknown fact."
+* This is the reading formalised in Formal Conjectures [FC]
+  (`Erdos70.RealCardinalRamsey3`, `Erdos70.erdos_70`). Its docstring says
+  "𝔠 denotes the order type of the real numbers with their usual order
+  (written λ in [ErRa56])".
+* It is also, in our judgement, the historically faithful reading. This is
+  inference [H] from the following citations [C]:
+  * Erdős's source [Er87, p. 223, Problem 3] says: "c → (ω+n,4)³₂ is an old
+    result of Rado and myself."
+  * That result is [ErRa56, Theorem 31]. [Jo00, p. 3]: "The theorem there was
+    claimed only for uncountable orders into which neither ω₁ nor ω₁*
+    embeds". [Jo08, p. 1823]: "Theorem 1 (P. Erdős and R. Rado, [2]). If L is
+    a real order, then L → (ω+m, 4)³ for each m<ω." The real line is such an
+    order.
+  * The ω₁-version was proved only later, by Milner and Prikry (PAMS 97,
+    1986; Jones dates it 1987). [Jo08, p. 1823]: "In particular, this implies
+    that ω₁ → (ω + m, 4)³ for all m<ω, a previously unknown fact."
 
 **Reading C.** 𝔠 is the initial ordinal of cardinality 2^ℵ₀. This is the
 reading of the erdosproblemaday.com working report on #70.
@@ -67,16 +95,40 @@ reading of the erdosproblemaday.com working report on #70.
 * [Jo08, abstract, p. 1823]: "We prove that if P is a partial order and
   P → (ω)¹_ω, then (a) P → (ω + ω + 1, 4)³, and (b) P → (ω + m, n)³ for each
   m, n < ω."
-* ℝ → (ω)¹_ω holds (Lemma 0 below; also [Jo00, p. 4]: "the character of the
-  real line ℝ is 2^ω (as every anti-well-founded suborder of ℝ is countable)").
+* ℝ → (ω)¹_ω holds: see Lemma 0 below, and [Jo00, p. 3]: "the character of
+  the real line ℝ is 2^ω (as every anti-well-founded suborder of ℝ is
+  countable)".
 * So λ → (ω·2+1, 4)³ and λ → (ω+m, n)³ were known.
-* λ → (ω·2, 5)³ was open:
-  * [Jo00, Question 2, last page]: "In particular, does ℝ → (ω+ω, 4)³?" This
-    was answered by [Jo08] (a).
+* No peer-reviewed source we know of covers λ → (ω·2, 5)³. The relevant
+  statements are these:
+  * [Jo00, Question 2, p. 9]: "In particular, does ℝ → (ω+ω, 4)³?" This was
+    answered by [Jo08] (a).
   * [Jo08, §4, p. 1829]: "Unfortunately, we have been unable to extend our
     proof to arbitrary non-special trees. This asymmetry leaves us with the
     following unbalanced pair of open problems. Problem 1. Does
     ω₁ → (ω + ω + 2, 4)³? Problem 2. Does n.s. tree → (ω + ω, 5)³?"
+  * [Jo08, p. 1825]: "By a result of S. Todorčević it is enough to prove this
+    proposition for non-special trees ...". Through this reduction, Problem 2
+    is the general form of the question for all non-special partial orders,
+    and ℝ is one of them.
+  * [Jo18] treats only ω₁.
+* Public but not peer-reviewed: the repository [OMA] of Lean proofs written by
+  AI agents contains the following (read 2026-12-21).
+  * `reductions/Erdos70.erdos_70.variants.omega_times_two_four.R1.lean`
+    (pull request #19606, merged 2026-11-28). Its header reads: "Transfer from
+    the first uncountable ordinal to the real line ... This file gives another
+    route, using Jones's 2018 ordinal result". It derives λ → (ω·2, 4)³ from
+    the hypothesis that ω₁ → (ω·2, n)³ for all n.
+  * `reductions/Erdos70.erdos_70.R2.lean` (commit `c58c53d4`, 2026-12-09),
+    theorem `transfer_core_omega2`: "If `ω₁ → (ω·2, N)³₂` holds for every `N`,
+    then `𝔠 → (β, n)³₂` for every `β ≤ ω·2` and every `n ≥ 4`." Here 𝔠 is
+    the [FC] real-line type.
+  * `reductions/Erdos70.erdos_70.R3.lean` states, without proof, that
+    "`β = ω·2 + 1` is covered by Jones 2018".
+  * `proofs/Erdos70.erdos_70.variants.omega_times_two_four.lean` (commit
+    `e3ade90b`, 2026-12-01) gives a direct Lean proof of λ → (ω·2, 4)³.
+
+  These files are the same reflection idea as our Proposition 0, for β ≤ ω·2.
 
 **Lemma 0 [P].** ℝ → (ω)¹_ω. That is, ℝ is not a countable union of subsets
 without strictly increasing ω-sequences.
@@ -91,29 +143,51 @@ without strictly increasing ω-sequences.
 4. Each such interval contains a rational, so W is countable.
 5. A countable union of such sets is countable, and ℝ is not. ∎
 
-**Remark [P].** The Formal Conjectures variant
-`Erdos70.erdos_70.variants.omega_times_two_four`, i.e.
-`RealCardinalRamsey3 (ω * 2) 4`, is tagged `research open`. It is a
+**Remark [P].** In [FC] (commit `280e5a84ca27025aa43f8cc96d3ff972b7f4a3d6`,
+2026-12-20) the variant
+
+```lean
+@[category research open, question, AMS 3]
+theorem omega_times_two_four :
+    RealCardinalRamsey3 (ω * 2) 4
+```
+
+in namespace `Erdos70.erdos_70.variants` is tagged `research open`. It is a
 consequence of [Jo08] (a) together with Lemma 0: take an initial segment of
 type ω·2 of the red set of type ω·2+1. It is also a special case of
-Theorem 1 below.
+Proposition 0 below, and [OMA] contains a Lean proof of it.
 
 ---
 
 ## 3. Results
 
+**Proposition 0 (reflection) [P; the consequence for λ uses Jo18 Prop. 5.2].**
+Let L be a linear order with |L| ≥ ℵ₁
+that has an order-reversing injection σ : L → L. Let β be an ordinal. If
+ω₁ → (β, N)³ holds for every N < ω, then L → (β, n)³ holds for every n < ω.
+
+The map x ↦ −x reverses ℝ, and [Jo18, Proposition 5.2] gives
+ω₁ → (ω·2+1, N)³ for every N. Hence λ → (β, n)³ for every β ≤ ω·2+1 and every
+n < ω. More generally, in reading R, Problem #70 for a given β follows from
+the corresponding relation for ω₁. The idea is not new: [OMA] formalises it for
+β ≤ ω·2 (§2). We include a complete proof (§4.0) because it is short and it
+covers ω·2+1.
+
 **Theorem 1 [P, using C1 and C2 below].** Let X ⊆ ℝ be uncountable and n < ω.
-Then X → (ω+ω+1, n)³. In particular λ → (β, n)³ for every β ≤ ω·2+1 and every
-n < ω.
+Then X → (ω+ω+1, n)³.
 
-*New content.* The cases ω·2 ≤ β ≤ ω·2+1 with n ≥ 5 were open. They form the
-real-line case of [Jo08] Problem 2 (in fact a strengthening, with ω·2+1 and
-every n). Theorem 1 also holds verbatim for every linear order containing an
-uncountable subset order-isomorphic to a set of reals.
+*New content.* For X = ℝ, Theorem 1 also follows from Proposition 0. For an arbitrary
+uncountable X ⊆ ℝ, reflection is not available: no uncountable subset of X
+need have an order-reversing injection into X (see the [H] remark in §4.0).
+The proof uses instead Lemma 2, by which an agreement graph is simply
+wondrous, so that Jones's graph form of his theorem applies. Theorem 1 also
+holds verbatim for every linear order containing an uncountable subset
+order-isomorphic to a set of reals.
 
-**Corollary 2 [P].** In both readings, Erdős Problem #70 has a positive answer
-for all β ≤ ω·2+1 and all 2 ≤ n < ω. The unresolved region is, in both
-readings, exactly β ≥ ω·2+2 and n ≥ 4.
+**Corollary 2 [P; the last sentence is a literature statement, H].** In both
+readings, Erdős Problem #70 has a positive answer for all β ≤ ω·2+1 and all
+2 ≤ n < ω. To our knowledge, the part not covered by any known result is, in
+both readings, β ≥ ω·2+2 and n ≥ 4. Its first cell is (ω·2+2, 4).
 
 **Corollary 2′ [P, using C1, C2 and Jo00 Thm 3].** For a set X ⊆ ℝ the
 following are equivalent:
@@ -122,16 +196,20 @@ following are equivalent:
 * (ii) X → (ω+1, 4)³;
 * (iii) X → (ω+ω+1, n)³ for every n < ω.
 
-**Theorem 3 (transfer principle) [P, using C2].** Let β < ω₁ and n < ω. Suppose
+**Theorem 3 (transfer principle) [P; the consequence about Question 9 also
+uses C1 and Jo18 Prop. 3.6].** Let β < ω₁ and n < ω. Suppose
 some forcing notion that preserves ω₁ forces the following: for every
 wondrous graph G and every partition T_G = K₀ ∪ K₁ of its triangles, there is
 A ⊆ V_G of order type β with [A]³ ⊆ K₀, or B ∈ [V_G]ⁿ with [B]³ ⊆ K₁. Then
 every uncountable X ⊆ ℝ satisfies X → (β, n)³.
 
-Consequently, a positive answer to [Jo18] Question 9 would settle Problem #70
-positively in reading R. Jones notes that it would also do so for ω₁, hence in
-reading C. Question 9 asks: "Does it follow from ZFC+MA_ω₁+Axiom W that
-W → (W,n)³ for all n<ω?" (See §4.7.)
+For X = ℝ, Proposition 0 already reduces #70 to the relations for ω₁. Theorem 3
+gives a reduction for every uncountable X ⊆ ℝ, to the graph form instead.
+Consequently, a positive answer to [Jo18] Question 9 would give
+X → (β, n)³ for every uncountable X ⊆ ℝ, every countable β and every n; in
+particular it would settle Problem #70 positively in reading R. Jones notes
+that it would also do so for ω₁, hence in reading C. Question 9 asks: "Does it
+follow from ZFC+MA_ω₁+Axiom W that W → (W,n)³ for all n<ω?" (See §4.7.)
 
 **Theorem 4 (definable colourings) [P, using Bl81].** Let [ℝ]³ = K₀ ∪ K₁,
 where K₀ has the Baire property. Here [ℝ]³ is identified with
@@ -153,13 +231,66 @@ order in the sense of [ErRa56, Thm 31] and [Jo08, p. 1823]. Then
 L → (ω+ω+1, n)³ for every n < ω.
 
 So Erdős–Rado's Theorem 31 (L → (ω+m, 4)³, for exactly this class) extends to
-L → (ω·2+1, n)³. Theorem 1 is the special case of separable orders. The proof
-of Theorem 5 is independent of §4.6–4.7 and uses one more classical fact:
-trees without uncountable branches can be specialised by a c.c.c. forcing.
+L → (ω·2+1, n)³. Theorem 1 is the special case of suborders of ℝ. Reflection
+does not reach Theorem 5 either: for instance, a Countryman line has no
+uncountable suborder that embeds in its reverse [H; classical, not used].
+The proof of Theorem 5 is independent of §4.6–4.7 and uses one more classical
+fact: trees without uncountable branches can be specialised by a c.c.c.
+forcing.
 
 ---
 
 ## 4. Proofs
+
+### 4.0 Proof of Proposition 0 (reflection)
+
+We use two finite facts.
+
+* *Ramsey's theorem for triples* (classical). For every n < ω there is
+  m = m(n) < ω such that every 2-colouring of the 3-subsets of an m-element
+  set has a homogeneous n-element subset.
+* *Monotone subsequences [P].* Let M = (m−1)² + 1, and let s₁, …, s_M be
+  distinct elements of a linear order. Then some m of them form a monotone
+  subsequence. To see this, attach to each i the pair (u_i, v_i), where u_i
+  and v_i are the lengths of the longest increasing and the longest
+  decreasing subsequences ending at s_i. For i < j the pairs differ: if
+  s_i < s_j then u_j > u_i, and otherwise v_j > v_i. If every u_i and v_i
+  were at most m − 1, there would be at most (m−1)² pairs, a contradiction.
+
+**Proof of Proposition 0 [P].**
+
+1. *Setup.* Let c : [L]³ → {0, 1} and n < ω. If β ≤ 2, any subset of L of
+   type β is red, since it has no 3-element subsets; so let β ≥ 3. Put
+   m = m(n) and N = (m−1)² + 1. Fix an injection f : ω₁ → L.
+2. *The colouring of ω₁.* For t ∈ [ω₁]³ let d(t) = 0 if and only if f is
+   monotone on t (increasing or decreasing, with t in its ordinal order),
+   c(f[t]) = 0 and c(σ[f[t]]) = 0. Since f and σ are injective, f[t] and
+   σ[f[t]] are 3-element subsets of L.
+3. *Apply the hypothesis.* By ω₁ → (β, N)³, either some A ⊆ ω₁ of order type β
+   has d ≡ 0 on [A]³, or some B ∈ [ω₁]^N has d ≡ 1 on [B]³.
+4. *f is monotone on A.* Every triple of A is monotone under f. Let a₀ < a₁
+   be the two least elements of A, and suppose f(a₀) < f(a₁). For x ∈ A
+   other than a₀, a₁, the triple {a₀, a₁, x} is then increasing, so
+   f(a₀) < f(a₁) < f(x). For a < b in A with a, b ∉ {a₀, a₁}, the triple
+   {a₀, a, b} is monotone with f(a₀) < f(a), hence increasing, so
+   f(a) < f(b). So f is increasing on A. If f(a₀) > f(a₁), the same argument
+   shows that f is decreasing on A.
+5. *Red case.* If f is increasing on A, then f[A] has order type β in L. Every
+   3-subset of f[A] is f[t] for some t ∈ [A]³, so c ≡ 0 on [f[A]]³. If f is
+   decreasing on A, then σ∘f is increasing on A. So σ[f[A]] has order type β,
+   and c ≡ 0 on [σ[f[A]]]³ for the same reason.
+6. *Blue case.* List B in increasing order. By the monotone subsequence fact,
+   some B₁ ⊆ B with |B₁| = m has f monotone on B₁. For t ∈ [B₁]³, d(t) = 1
+   now means c(f[t]) = 1 or c(σ[f[t]]) = 1. Colour t with 0 in the first case
+   and with 1 otherwise. By the choice of m, some B₂ ∈ [B₁]ⁿ is homogeneous.
+   Then c ≡ 1 on [f[B₂]]³ or on [σ[f[B₂]]]³, and both sets have n elements.
+   ∎
+
+**[H] Remark (why Theorem 1 needs more).** The only property of ℝ used above
+is the order-reversing map x ↦ −x. An uncountable X ⊆ ℝ need not have an
+uncountable subset with an order-reversing injection into X. Under CH such an
+X can be built by a Sierpiński-type diagonalisation against the ℵ₁ codes of
+monotone functions. This remark is not used anywhere.
 
 ### 4.1 Jones's definitions and the two results we use [C]
 
@@ -209,6 +340,40 @@ Jones obtains the ω₁ result from it (p. 3534): "Since the complete graph on �
 is wondrous, it follows that ZFC+MA_ω₁ +Axiom W implies that
 ω₁ → (ω +ω +1,n)³ for each n<ω." We apply (C2) to a different wondrous graph.
 
+**Remarks on the proof of (C2) [P].** We checked Jones's proof of
+Proposition 4.3 (pp. 3536–3537). It has one small gap, which is repaired by a
+condition that Jones himself uses in [Jo08]. The statement of Proposition 4.3
+is not affected.
+
+1. *The gap.* In the proof, H is a wondrous subgraph of G[B], not necessarily
+   induced, with i_e = 0 for every e ∈ E_H. A pair ⟨x, y⟩ is called good for
+   β if "(1) x ∈ [A]^{<ω}, y ∈ [V_H]^{<ω}, and max y < β, (2)
+   [x,y]^{1,2} ∪ [x,y,{β}]^{1,1,1} ∪ [y,{β}]^{2,1} ⊆ K₀" (p. 3537). The final
+   step says: "Otherwise, ⟨x∪{α}, y∪{β}⟩ is a good pair for γ, where α is any
+   element of ⋂{A_e | e ∈ [y∪{β,γ}]²}". This needs i_e = 0 for every
+   e ∈ [y ∪ {β, γ}]², and i_e = 0 is only known for e ∈ E_H. It also needs
+   {b, β, γ} to be a triangle for b ∈ y. Conditions (1) and (2) give neither.
+   They place the relevant pairs in E_G at best, and in E_H not at all.
+2. *The repair.* Add to the definition of a good pair for β the condition
+   (3) [y ∪ {β}]² ⊆ E_H. This is the analogue of [Jo08, Lemma A, p. 1826],
+   whose good pairs satisfy "(3) i_{r,s} = 0 for each pair {r, s} ∈ [y ∪ {t}]²".
+   * ⟨∅, ∅⟩ is still good for every β, and Claim 4.3.3 is unchanged, since it
+     uses only (1) and (2).
+   * The pressing-down step is unchanged.
+   * In the final step, β, γ ∈ C share the maximal good pair ⟨x, y⟩, and
+     {β, γ} ∈ E_H. Condition (3) for β and for γ then gives
+     [y ∪ {β, γ}]² ⊆ E_H. So each A_e with e in this set is in U and has
+     i_e = 0. Pick α in their intersection with α > max x. Suppose no
+     α′ ∈ x ∪ y has {α′, β, γ} ∈ K₁. Each such {α′, β, γ} is a triangle (for
+     α′ ∈ y by (3)), so it lies in K₀. One then checks directly that
+     ⟨x ∪ {α}, y ∪ {β}⟩ satisfies (1)–(3) for γ and is ≺-above ⟨x, y⟩,
+     contradicting maximality. This is the dichotomy Jones uses.
+3. *The case n = 2 of the induction.* In Claims 4.3.1 and 4.3.2 the set
+   Ȳ ∈ [V_H]ⁿ must satisfy [Ȳ]² ⊆ E_H. For n ≥ 3 this follows from
+   [Ȳ]³ ⊆ K₁. For n = 2 it is a choice: take Ȳ to be an edge of H, which
+   exists because H is wondrous. Equivalently, run the induction with
+   [B]² ⊆ E_G added to alternative (b).
+
 ### 4.2 Splitting uncountable sets of reals
 
 **Lemma 1 [P].** If Y ⊆ ℝ is uncountable, there is r ∈ ℝ such that both
@@ -252,6 +417,14 @@ when e is strictly increasing on A.
 6. Thus A and B are simply wondrous witnesses for Y. Wondrousness follows from
    §4.1. ∎
 
+**Remark [C].** G_e is one of Jones's gated graphs [Jo18, p. 3531]: "If G is a
+large graph and ≺ is a linear ordering of its vertices, then G(≺) is the graph
+on the same vertices whose edges are gated by ≺. V_G(≺) = V_G and
+E_G(≺) = {{α,β} ∈ E_G | α<β ∧ α ≺ β}." Take G complete on ω₁ and let
+ξ ≺ η iff e(ξ) < e(η). Then G(≺) = G_e, a Sierpiński graph in Jones's
+terminology. Lemma 2 says that this graph is simply wondrous whenever ≺ comes
+from a set of reals.
+
 **[H] Remark.** By the symmetric argument the "disagreement graph" (pairs on
 which e is decreasing) is also simply wondrous. Jones's Lemma 3.3 [Jo18,
 p. 3531] shows that for an arbitrary linear order ≺ on the vertices of a
@@ -265,11 +438,11 @@ Suppose c has no red set of order type β and no blue n-set. Let P be any
 forcing notion. Then P forces: "č has no red subset of X̌ of order type β̌ and
 no blue ň-subset of X̌".
 
-*Proof.* Work in V[G] for a V-generic filter G ⊆ P.
+*Proof.* Work in V[Γ] for a V-generic filter Γ ⊆ P.
 
-1. *Blue sets.* Every finite subset of X lying in V[G] already lies in V (by
+1. *Blue sets.* Every finite subset of X lying in V[Γ] already lies in V (by
    induction on its size). The predicate "c ≡ 1 on [S]³" for a finite S is
-   evaluated in the same way in V and V[G]. So V[G] has no blue n-subset of X.
+   evaluated in the same way in V and V[Γ]. So V[Γ] has no blue n-subset of X.
 2. *Red sets, finite β.* If β is finite, a red set of type β is a finite set,
    and the same argument applies.
 3. *Red sets, infinite β: the tree.* Let β be infinite (and countable). Fix in
@@ -286,12 +459,12 @@ no blue ň-subset of X̌".
 5. *𝒯 is well-founded in V.* By hypothesis 𝒯 has no infinite branch in V.
    Hence V contains a rank function ρ : 𝒯 → Ord with ρ(t) > ρ(t′) whenever t′
    properly extends t.
-6. *𝒯 is the same tree in V[G].* It consists of finite sequences from X, which
+6. *𝒯 is the same tree in V[Γ].* It consists of finite sequences from X, which
    all lie in V, and its defining conditions are evaluated in the same way in
-   V and V[G].
-7. *No branch in V[G].* An infinite branch of 𝒯 in V[G] would give, through
-   ρ ∈ V ⊆ V[G], an infinite strictly decreasing sequence of ordinals, which
-   is impossible. So V[G] has no red subset of X of type β. ∎
+   V and V[Γ].
+7. *No branch in V[Γ].* An infinite branch of 𝒯 in V[Γ] would give, through
+   ρ ∈ V ⊆ V[Γ], an infinite strictly decreasing sequence of ordinals, which
+   is impossible. So V[Γ] has no red subset of X of type β. ∎
 
 ### 4.5 Proof of Theorem 1
 
@@ -299,19 +472,19 @@ no blue ň-subset of X̌".
    any n-element subset of X is blue, since it has no 3-element subsets. Let
    n ≥ 3, and suppose towards a contradiction that c has neither a red set of
    order type ω·2+1 nor a blue n-set.
-2. *The forcing.* Let P be the proper forcing notion of (C1), and G ⊆ P a
-   V-generic filter. Then V[G] ⊨ ZFC + MA_ω₁ + Axiom W. Since P is proper,
-   ω₁^{V[G]} = ω₁^V.
+2. *The forcing.* Let P be the proper forcing notion of (C1), and Γ ⊆ P a
+   V-generic filter. Then V[Γ] ⊨ ZFC + MA_ω₁ + Axiom W. Since P is proper,
+   ω₁^{V[Γ]} = ω₁^V.
 3. *X stays uncountable.* An injection ω₁^V → X lying in V remains an
-   injection in V[G], so X is uncountable in V[G]. Also X ⊆ ℝ^{V[G]}, and the
-   order between two elements of X is the same in V and V[G].
-4. *In V[G]: the graph.* Choose X′ ⊆ X with |X′| = ℵ₁ and a bijection
-   e : ω₁ → X′. By Lemma 2, applied in V[G], the agreement graph G_e is
+   injection in V[Γ], so X is uncountable in V[Γ]. Also X ⊆ ℝ^{V[Γ]}, and the
+   order between two elements of X is the same in V and V[Γ].
+4. *In V[Γ]: the graph.* Choose X′ ⊆ X with |X′| = ℵ₁ and a bijection
+   e : ω₁ → X′. By Lemma 2, applied in V[Γ], the agreement graph G_e is
    wondrous.
-5. *In V[G]: the colouring.* For i ∈ {0, 1} put
+5. *In V[Γ]: the colouring.* For i ∈ {0, 1} put
    K_i = { t ∈ T_{G_e} : c(e[t]) = i }. Each e[t] is a 3-element subset of
    X′ ⊆ X, so this is a partition of T_{G_e}.
-6. *In V[G]: apply (C2).* Since V[G] ⊨ MA_ω₁ + Axiom W, one of the following
+6. *In V[Γ]: apply (C2).* Since V[Γ] ⊨ MA_ω₁ + Axiom W, one of the following
    holds.
    * **(a)** Some A ⊆ ω₁ of order type ω·2+1 has [A]³ ⊆ K₀. Then
      [A]² ⊆ E_{G_e}: every pair of A lies in a triple of A, which is a
@@ -320,13 +493,13 @@ no blue ň-subset of X̌".
      t ∈ [A]³ ⊆ K₀, so c ≡ 0 on [e[A]]³. Thus e[A] is a red set of type ω·2+1.
    * **(b)** Some B ∈ [ω₁]ⁿ has [B]³ ⊆ K₁. Then e[B] is an n-element subset of
      X with c ≡ 1 on [e[B]]³, a blue n-set.
-7. *Contradiction.* Either way, V[G] contains a red subset of X of type ω·2+1
+7. *Contradiction.* Either way, V[Γ] contains a red subset of X of type ω·2+1
    or a blue n-subset of X. This contradicts Lemma 3.
 8. *Consequences.* Hence X → (ω+ω+1, n)³. For β ≤ ω·2+1, the unique initial
    segment of type β of a red set of type ω·2+1 is red. Applied to X = ℝ this
    gives λ → (β, n)³. ∎
 
-*Remark on rigour.* "Let G be V-generic" is the usual shorthand. Formally, the
+*Remark on rigour.* "Let Γ be V-generic" is the usual shorthand. Formally, the
 argument shows that the statement "c has a red set of type ω·2+1 or a blue
 n-set" is forced by every condition of P. Lemma 3 shows that its negation
 would also be forced. This is the same metamathematical form as [Jo18,
@@ -334,7 +507,7 @@ Lemma 5.1] and [BH73].
 
 **Corollary 2, proof [P].**
 
-* Reading R is Theorem 1 with X = ℝ.
+* Reading R is Proposition 0. It is also Theorem 1 with X = ℝ.
 * Reading C is (C2) via [Jo18, Prop. 5.2], as in §2.
 * The region β ≥ ω·2+2, n ≥ 4 is not covered by any result known to us. Its
   first cell (ω·2+2, 4) is [Jo18] Question 1 in reading C. In reading R it
@@ -347,7 +520,7 @@ Lemma 5.1] and [BH73].
   ω+1.
 * (ii) ⇒ (i): a countable X is the union of countably many singletons. Each
   singleton has no strictly increasing ω-sequence, so X has countable
-  character, i.e. X ↛ (ω)¹_ω. [Jo00, Theorem 3, p. 8] reads: "Let X be an
+  character, i.e. X ↛ (ω)¹_ω. [Jo00, Theorem 3, p. 7] reads: "Let X be an
   order and κ be an infinite cardinal. If X ↛ (cf κ)¹_κ, then
   X ↛ (κ+1, 4)³. In particular, if X has countable character, then
   X ↛ (ω+1, 4)³." ∎
@@ -539,15 +712,15 @@ c ∈ V of [L]³ has no red set of type ω·2+1 and no blue n-set (n ≥ 3).
 2. *Specialise T.* T has height ω₁, because every L \ L_α is nonempty. It has
    countable levels and, by step 1, no uncountable branch, so it is an
    Aronszajn tree. By [BMR70], the poset of finite partial maps p : T → ω
-   that are injective on chains is c.c.c. Let H be a generic filter and
-   f = ⋃H. By density f is total, and T = ⋃_{k<ω} f⁻¹(k) with each f⁻¹(k) an
+   that are injective on chains is c.c.c. Let Γ₁ be a generic filter and
+   f = ⋃Γ₁. By density f is total, and T = ⋃_{k<ω} f⁻¹(k) with each f⁻¹(k) an
    antichain.
-3. *Add MA_ω₁ + Axiom W.* In V[H] let P be the proper forcing of (C1), and G
-   generic over V[H]. Then V[H][G] ⊨ MA_ω₁ + Axiom W, and
-   ω₁^{V[H][G]} = ω₁^V, since c.c.c. followed by proper preserves ω₁.
-4. *In V[H][G], T has no uncountable branch.* Such a branch would meet some
+3. *Add MA_ω₁ + Axiom W.* In V[Γ₁] let P be the proper forcing of (C1), and Γ₂
+   generic over V[Γ₁]. Then V[Γ₁][Γ₂] ⊨ MA_ω₁ + Axiom W, and
+   ω₁^{V[Γ₁][Γ₂]} = ω₁^V, since c.c.c. followed by proper preserves ω₁.
+4. *In V[Γ₁][Γ₂], T has no uncountable branch.* Such a branch would meet some
    antichain f⁻¹(k) twice.
-5. *In V[H][G], L contains no copy of ω₁.* Let (x_ν)_{ν<ω₁} be increasing in
+5. *In V[Γ₁][Γ₂], L contains no copy of ω₁.* Let (x_ν)_{ν<ω₁} be increasing in
    L.
    * Fix α. All but countably many x_ν avoid the countable set L_α.
    * For those ν, let C_α(ν) ∈ 𝒞_α be the component containing x_ν. The map
@@ -560,7 +733,7 @@ c ∈ V of [L]³ has no red set of type ω·2+1 and no blue n-set (n ≥ 3).
    * Hence ((α, D_α))_{α<ω₁} is an uncountable branch of T, contradicting
      step 4.
    * Symmetrically, L contains no copy of ω₁*.
-6. *Conclude in V[H][G].* L is still uncountable, so it is a real order of
+6. *Conclude in V[Γ₁][Γ₂].* L is still uncountable, so it is a real order of
    size ℵ₁. By Lemma 2′ the agreement graph of a bijection e : ω₁ → L is
    simply wondrous. Exactly as in §4.5 steps 5–6, (C2) yields a red subset of
    L of type ω·2+1 or a blue n-subset.
@@ -571,24 +744,38 @@ c ∈ V of [L]³ has no red set of type ω·2+1 and no blue n-set (n ≥ 3).
 
 ## 5. Scope and limits
 
-* **[P] Not a solution of #70.** The problem asks for all countable β; we
-  reach β ≤ ω·2+1. The first open cell is (β, n) = (ω·2+2, 4) in both
-  readings.
+* **[P] Not a solution of #70.** The problem asks for all countable β; for
+  arbitrary colourings we reach β ≤ ω·2+1, and for the real line itself this
+  is a short consequence of [Jo18] (Proposition 0). The first open cell is
+  (β, n) = (ω·2+2, 4) in both readings. By Proposition 0, the relations
+  ω₁ → (ω·2+2, N)³ for all N would settle that cell for λ as well.
 * **[P] Generality.** Theorem 1 covers every uncountable set of reals, and
   Theorem 5 every real order (no ω₁, no ω₁*). The relation is inherited by
   every linear order containing such a suborder. Orders containing ω₁ are
   covered by [Jo18] directly.
-* **[H] Other non-special orders.** We do not claim the result for non-special
-  linear orders that embed ω₁* but neither ω₁ nor any real suborder. Jones
-  [Jo00, p. 4] notes, after Baumgartner, that such "real orders" in the wider
-  sense exist.
-* **[H] Non-special trees.** [Jo08] Problem 2 for arbitrary non-special trees
-  remains open as far as we know. The agreement-graph idea fails there.
-  Suppose f maps a wondrous graph into a tree T so that edges go to increasing
-  comparable pairs. In the wondrousness condition (3), for uncountably many ξ
-  the finite set b_ξ must have the same size k. Then all earlier vertices of A
-  map below k nodes, that is into k branches. So f[A] is covered by k chains
-  and T has an uncountable branch. Trees such as σℚ have none.
+* **[H] Other non-special orders.** We do not claim the result for orders of
+  uncountable character that embed ω₁* but not ω₁ and contain no suborder of
+  the kind covered by Theorem 5. [Jo00, p. 3] calls "a linear order with
+  uncountable character into which ω₁ does not embed" a real order, and notes
+  that "All real orders do not, however, fall into this latter class, as J.
+  Baumgartner demonstrated". The latter class is the one of Theorem 5.
+* **[H] Non-special trees.** [Jo08] Problem 2 for arbitrary non-special
+  trees remains open as far as we know, and the agreement-graph idea does not
+  reach it. Suppose f maps the vertices of a wondrous graph G into a tree T so
+  that every edge {α < β} has f(α) <_T f(β).
+  * Each fibre of f is independent, hence countable: applying condition (3)
+    of wondrousness inside an uncountable set gives an edge in it.
+  * Take X = V_G in the definition of wondrous, with witnesses A and (b_ξ),
+    and fix k such that |b_ξ| = k for uncountably many ξ.
+  * If α ∈ A and α < b_ξ, then f(α) lies below one of the k nodes of f[b_ξ].
+    So every finite subset of f[A] lies below k nodes and is covered by k
+    chains. Hence f[A] has no antichain of k+1 elements.
+  * By Dilworth's theorem for posets of finite width, f[A] is a union of k
+    chains. Since f[A] is uncountable, T has an uncountable chain, hence an
+    uncountable branch.
+
+  Non-special trees without uncountable branches, such as σℚ, therefore admit
+  no such map.
 
 ---
 
@@ -619,5 +806,8 @@ c ∈ V of [L]³ has no red set of type ω·2+1 and no blue n-set (n ≥ 3).
   10.1090/proc/13503.
 * **[To83]** S. Todorčević, *Forcing positive partition relations*, Trans.
   Amer. Math. Soc. 280 (1983), 703–720.
+* **[OMA]** open-math-agents, Lean proofs written by AI agents, not
+  peer-reviewed: https://github.com/lefttosolve2/open-math-agents (read
+  2026-12-21). Files named in §2, including pull request #19606.
 * **[FC]** Formal Conjectures, `FormalConjectures/ErdosProblems/70.lean`
   (google-deepmind/formal-conjectures, main branch, read 2026-12-21).
