@@ -145,7 +145,7 @@ every uncountable X ⊆ ℝ satisfies X → (β, n)³.
 Consequently, a positive answer to [Jo18] Question 9 would settle Problem #70
 positively in reading R. Jones notes that it would also do so for ω₁, hence in
 reading C. Question 9 asks: "Does it follow from ZFC+MA_ω₁+Axiom W that
-W → (W,n)³ for all n<ω?" (See §4.6.)
+W → (W,n)³ for all n<ω?" (See §4.7.)
 
 ---
 
