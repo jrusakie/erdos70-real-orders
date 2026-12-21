@@ -42,7 +42,7 @@ Erdős–Rado 1956, Theorem 31, which is about real orders:
 
 * Jones 2008, p. 1823: "Theorem 1 (P. Erdős and R. Rado, [2]). If L is a real
   order, then L → (ω+m, 4)³ for each m<ω."
-* Jones 2000, p. 4: "The following theorem first appeared in [3, Theorem 31,
+* Jones 2000, p. 3: "The following theorem first appeared in [3, Theorem 31,
   pp. 447–457]. (Actually, this is not quite true. The theorem there was
   claimed only for uncountable orders into which neither ω₁ nor ω₁* embeds
   ...)".
@@ -82,12 +82,14 @@ publisher's bot check.
 * Jones 2008, abstract, p. 1823: "We prove that if P is a partial order and
   P → (ω)¹_ω, then (a) P → (ω + ω + 1, 4)³, and (b) P → (ω + m, n)³ for each
   m, n < ω."
-* ℝ → (ω)¹_ω. Jones 2000, p. 4: "the character of the real line ℝ is 2^ω (as
+* ℝ → (ω)¹_ω. Jones 2000, p. 3: "the character of the real line ℝ is 2^ω (as
   every anti-well-founded suborder of ℝ is countable)". We also prove it in
   `proof.md`, Lemma 0.
-* **So before this work, reading R was known for β ≤ ω·2+1 with n = 4, and for
-  β < ω·2 with every n.** The case ℝ → (ω+ω, 5)³ was open:
-  * Jones 2000, Question 2 (last page): "In particular, does
+* **In the peer-reviewed literature, reading R is known for β ≤ ω·2+1 with
+  n = 4, and for β < ω·2 with every n.** No peer-reviewed source covers
+  ℝ → (ω+ω, 5)³. (But see the entry "novelty search" below: it follows from
+  Jones 2018 by reflection, and this is public in Lean for β ≤ ω·2.)
+  * Jones 2000, Question 2, p. 9: "In particular, does
     ℝ → (ω+ω, 4)³?" This was answered by Jones 2008 (a).
   * Jones 2008, p. 1829: "Proposition. ω₁ → (ω + ω + 1, n)³ for all n<ω.
     Unfortunately, we have been unable to extend our proof to arbitrary
@@ -132,15 +134,17 @@ Consequences:
   argument (rank function on the tree of attempts), Jones's Proposition 4.3
   gives a ZFC theorem: **every uncountable set of reals X satisfies
   X → (ω+ω+1, n)³ for all n < ω.**
-* It is new for ω·2 ≤ β ≤ ω·2+1 and n ≥ 5. It answers the real-line instance of
-  Jones 2008 Problem 2, though not Problem 2 for arbitrary non-special trees.
+* At the time we believed this new for X = ℝ, ω·2 ≤ β ≤ ω·2+1 and n ≥ 5. The
+  novelty search later showed that for X = ℝ it follows from Jones 2018 by a
+  reflection argument (see below). For arbitrary uncountable X ⊆ ℝ we have
+  found it nowhere.
 * After this, the open region of #70 is the same in both readings: β ≥ ω·2+2
   and n ≥ 4.
 
 The same argument gives a transfer principle. Any statement "W → (β, n)³"
-forced by an ω₁-preserving forcing holds for ℝ in ZFC. In particular, a
-positive answer to Jones 2018 Question 9 would settle #70 positively in both
-readings.
+forced by an ω₁-preserving forcing holds, in ZFC, for every uncountable set of
+reals. In particular, a positive answer to Jones 2018 Question 9 would settle
+#70 positively in both readings.
 
 Why it does not extend to non-special trees such as σℚ [H]: a wondrous graph
 whose edges map to comparable pairs of a tree forces an uncountable branch
@@ -148,11 +152,72 @@ whose edges map to comparable pairs of a tree forces an uncountable branch
 uncountable branches therefore carry no such graphs. Linear orders avoid this
 because any two points are comparable.
 
+## 2026-12-21 — first independent review
+
+A fresh agent, given only `proof.md` and the sources, returned ACCEPT WITH
+MINOR FIXES (full report and resolution in `reviews/review-1.md`). The main
+finding is a small gap in Jones's published proof of Proposition 4.3
+(Jones 2018, p. 3537). Good pairs do not require [y ∪ {β}]² ⊆ E_H, but the
+final step needs it, because the Axiom W subgraph H need not be induced. We
+checked the gap and the repair triple type by triple type. The repair is the
+condition (3) that Jones uses for good pairs in Jones 2008, Lemma A, p. 1826.
+The statement of Proposition 4.3 is unaffected. It is recorded in
+`proof.md` §4.1.
+
+## 2026-12-21 — Theorems 4 and 5
+
+* **Theorem 4.** For colourings with the Baire property, #70 holds in reading
+  R for every countable β. Blass's perfect-set theorem (PAMS 82, 1981) gives a
+  perfect set on which the colour depends only on the splitting pattern.
+  Triples have two patterns, each realised by arbitrarily large finite sets.
+  If both patterns are red, the perfect set contains red copies of every
+  countable order type.
+* **Theorem 5.** Every real order L (uncountable, neither ω₁ nor ω₁* embeds)
+  satisfies L → (ω·2+1, n)³. Take the partition tree of L for an enumeration
+  of length ω₁.
+  * If some level is uncountable, there is an uncountable suborder
+    isomorphic to a set of reals, and Theorem 1 applies.
+  * Otherwise the tree is Aronszajn. Specialise it by the
+    Baumgartner–Malitz–Reinhardt c.c.c. forcing and then force MA_ω₁ +
+    Axiom W. In the final model L still has no ω₁ or ω₁*, so the agreement
+    graph is simply wondrous. Absoluteness for arbitrary orders finishes the
+    proof.
+
+## 2026-12-21 — novelty search
+
+A background agent searched the literature and the public formal work. It
+read Jones 2008 and 2018, Caicedo–Hilton 2017, Larson's ESSLLI notes, a
+Hajnal–Larson draft, Beers 2019, Lücke–Schlicht–Weinert 2017, the
+erdosproblems.com page, Formal Conjectures and the open-math-agents
+repository. Findings:
+
+* No peer-reviewed source states ℝ → (ω·2+1, n)³ for all n, nor anything
+  for arbitrary uncountable sets of reals or real orders beyond (ω+m, 4).
+* **But for ℝ itself there is a short reflection argument.** Colour a triple
+  of ω₁ red when a fixed injection f : ω₁ → ℝ is monotone on it and both
+  f[t] and −f[t] are red. Jones 2018 then gives ℝ → (ω·2+1, n)³ directly,
+  using finite Ramsey and monotone subsequences.
+* The AI-agent repository lefttosolve2/open-math-agents has formalised this
+  transfer in Lean for β ≤ ω·2, with Jones's theorem as a hypothesis:
+  * pull request #19606, merged 2026-11-28;
+  * `reductions/Erdos70.erdos_70.R2.lean`, 2026-12-09.
+
+  The repository also states the case ω·2+1 without proof, and has a direct
+  Lean proof of the Formal Conjectures variant λ → (ω·2, 4)³.
+* Consequences for the note:
+  * the reflection argument is now Proposition 0, with full proof and
+    credit;
+  * the novelty claim of Theorem 1 is restricted to arbitrary uncountable
+    sets of reals, where reflection is not available (under CH there are sets
+    of reals with no uncountable reversible part);
+  * Theorems 4 and 5 and the Jones repair remain new as far as we know.
+* Not checked: zbMATH and MathSciNet (unavailable), the full text of
+  Komjáth's 2025 survey (paywalled), Chen–Galgon 2019 and Frick's 2009 thesis.
+
 ## Next steps
 
-1. Independent adversarial review of `proof.md` by a fresh agent given only
-   the proof text and the cited sources.
-2. Novelty search: a background agent checks zbMATH, OpenAlex, MathOverflow and
-   the erdosproblems forum.
-3. Prepare the submission text, category "A verified partial result" (it does
-   not settle the problem as stated).
+1. Second independent review (fresh agent) of the revised `proof.md`, with
+   emphasis on Proposition 0, Theorems 4 and 5 and the repair of Jones's
+   proof.
+2. Re-check the status pages, publish the repository, and prepare the
+   submission text (category "A verified partial result").
