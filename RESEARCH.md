@@ -280,11 +280,15 @@ main corrections concern framing and credit.
   accepts no posts. According to the erdosproblemaday guide, the route there
   is a write-up emailed to T. Bloom.
 
+## 2026-12-21 — submission B sent
+
+* Submission B (Theorem 4, definable colourings) was sent separately as "a
+  verified partial result", with consent to publish. Receipt `XW4V4H`; if
+  published, it will be at https://erdosproblemaday.com/submission/xw4v4h.
+
 ## Next steps
 
-1. Submission B (Theorem 4, definable colourings) is filled in but not yet
-   sent.
-2. Wait for the verdict on A, which arrives by email, and answer any
-   referee questions.
-3. Open: β = ω·2+2 (Jones 2018, Question 1) in either reading; see §5 of
+1. Wait for the verdicts on A (`UFX4PM`) and B (`XW4V4H`), which arrive by
+   email, and answer any referee questions.
+2. Open: β = ω·2+2 (Jones 2018, Question 1) in either reading; see §5 of
    `proof.md`.
