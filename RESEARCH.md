@@ -248,8 +248,26 @@ main corrections concern framing and credit.
 * GitHub: nothing new. The only repositories are `nyapicom/erdos70-erdos-rado`
   and an archive copy of it.
 
+## 2026-12-21 — repository published; last status check (04:56 UTC)
+
+* Published at https://github.com/AshSparkSoftware/erdos70-real-orders
+  (branch `master`). `proof.md` as refereed is commit `2231eab`.
+* Before publishing, the full history was scanned for local paths, personal
+  data and secrets, with no hits. The only commit identity is a GitHub
+  noreply address.
+* All links of the submission draft were checked. The GitHub pages return
+  200; the anchor of §4.6 exists in GitHub's rendering of `proof.md`; and the
+  three DOIs resolve, via Crossref, to the cited Jones 2018, Jones 2008 and
+  Blass 1981 papers. Crossref gives 271–277 for Blass, as in §6.
+* erdosproblems.com/70: Comments (0), Proof claims (0), nobody working on it.
+* erdosproblemaday.com: 580 received, 200 published. The published list
+  covers the same 93 problems as at 04:21, none of them #70.
+* mathmining.xyz: byte-identical to the 04:21 snapshot.
+* GitHub: nothing new on #70 apart from this repository.
+
 ## Next steps
 
-1. Publish the repository and fill in the links of the submission draft.
-2. Juan: run CHECKS.md, write his part of the "what you checked" field and
+1. Juan: run CHECKS.md, write his part of the "what you checked" field and
    send. Submission B is optional.
+2. Open: β = ω·2+2 (Jones 2018, Question 1) in either reading; see §5 of
+   `proof.md`.
