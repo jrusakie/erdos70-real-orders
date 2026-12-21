@@ -122,6 +122,17 @@ following are equivalent:
 * (ii) X → (ω+1, 4)³;
 * (iii) X → (ω+ω+1, n)³ for every n < ω.
 
+**Theorem 3 (transfer principle) [P, using C2].** Let β < ω₁ and n < ω. Suppose
+some forcing notion that preserves ω₁ forces the following: for every
+wondrous graph G and every partition T_G = K₀ ∪ K₁ of its triangles, there is
+A ⊆ V_G of order type β with [A]³ ⊆ K₀, or B ∈ [V_G]ⁿ with [B]³ ⊆ K₁. Then
+every uncountable X ⊆ ℝ satisfies X → (β, n)³.
+
+Consequently, a positive answer to [Jo18] Question 9 would settle Problem #70
+positively in reading R. Jones notes that it would also do so for ω₁, hence in
+reading C. Question 9 asks: "Does it follow from ZFC+MA_ω₁+Axiom W that
+W → (W,n)³ for all n<ω?" (See §4.7.)
+
 **Theorem 4 (definable colourings) [P, using Bl81].** Let [ℝ]³ = K₀ ∪ K₁,
 where K₀ has the Baire property. Here [ℝ]³ is identified with
 {(x, y, z) ∈ ℝ³ : x < y < z} with the subspace topology; Borel sets have the
@@ -136,16 +147,15 @@ therefore be a colouring without the Baire property; for instance, it cannot
 be Borel. This is an easy consequence of Blass's perfect-set theorem; we have
 not found it stated in the literature.
 
-**Theorem 3 (transfer principle) [P, using C2].** Let β < ω₁ and n < ω. Suppose
-some forcing notion that preserves ω₁ forces the following: for every
-wondrous graph G and every partition T_G = K₀ ∪ K₁ of its triangles, there is
-A ⊆ V_G of order type β with [A]³ ⊆ K₀, or B ∈ [V_G]ⁿ with [B]³ ⊆ K₁. Then
-every uncountable X ⊆ ℝ satisfies X → (β, n)³.
+**Theorem 5 (all real orders) [P, using C1, C2, BMR70].** Let L be an
+uncountable linear order into which neither ω₁ nor ω₁* embeds. This is a real
+order in the sense of [ErRa56, Thm 31] and [Jo08, p. 1823]. Then
+L → (ω+ω+1, n)³ for every n < ω.
 
-Consequently, a positive answer to [Jo18] Question 9 would settle Problem #70
-positively in reading R. Jones notes that it would also do so for ω₁, hence in
-reading C. Question 9 asks: "Does it follow from ZFC+MA_ω₁+Axiom W that
-W → (W,n)³ for all n<ω?" (See §4.7.)
+So Erdős–Rado's Theorem 31 (L → (ω+m, 4)³, for exactly this class) extends to
+L → (ω·2+1, n)³. Theorem 1 is the special case of separable orders. The proof
+of Theorem 5 is independent of §4.6–4.7 and uses one more classical fact:
+trees without uncountable branches can be specialised by a c.c.c. forcing.
 
 ---
 
@@ -443,6 +453,120 @@ extension by (C1):
 4. By Lemma 3, ZFC would prove λ → (α, n)³ for all α < ω₁ and n < ω, which is
    Problem #70 in reading R.
 
+### 4.8 Proof of Theorem 5 (all real orders)
+
+Throughout, a *real order* is an uncountable linear order into which neither
+ω₁ nor ω₁* embeds.
+
+**Lemma 1′ [P].** Let M be a linear order into which neither ω₁ nor ω₁*
+embeds, and let Y ⊆ M be uncountable. Then some r ∈ Y has both
+{y ∈ Y : y < r} and {y ∈ Y : y > r} uncountable.
+
+*Proof.*
+
+1. Let Y⁻ = {y ∈ Y : {z ∈ Y : z < y} is countable} and
+   Y⁺ = {y ∈ Y : {z ∈ Y : z > y} is countable}. If the lemma fails, then
+   Y = Y⁻ ∪ Y⁺, so one of them is uncountable.
+2. Suppose Y⁻ is uncountable. Build y_ξ ∈ Y⁻ for ξ < ω₁ by recursion. At
+   stage ξ, the set ⋃_{η<ξ} {z ∈ Y : z ≤ y_η} is countable. Choose y_ξ ∈ Y⁻
+   outside it; then y_ξ > y_η for all η < ξ. This embeds ω₁ into M, which is
+   impossible.
+3. The case of Y⁺ symmetrically embeds ω₁*. ∎
+
+**Lemma 2′ [P].** If M is a real order of size ℵ₁ and e : ω₁ → M is a
+bijection, then the agreement graph G_e is simply wondrous.
+
+*Proof.* As for Lemma 2, cutting at the point r ∈ e[Y] given by Lemma 1′.
+Take A = {ξ ∈ Y : e(ξ) < r} and B = {η ∈ Y : e(η) > r}. ∎
+
+**Lemma 3 for arbitrary orders.** Lemma 3 holds verbatim for any linearly
+ordered set X ∈ V instead of a set of reals. Its proof uses only finite
+sequences from X and a rank function in V.
+
+**The partition tree.** Let L be a real order. We may assume |L| = ℵ₁, by
+passing to a subset of size ℵ₁: it is still a real order, and a red or blue
+set in it is one in L. Fix in V an enumeration L = {l_ξ : ξ < ω₁}, and put
+L_α = {l_ξ : ξ < α}.
+
+* For α < ω₁, write x ~_α y if no element of L_α lies between x and y. The
+  classes of ~_α on L \ L_α are its maximal convex pieces, the *components*.
+  Let 𝒞_α be the set of components, ordered left to right.
+* Let T = {(α, C) : α < ω₁, C ∈ 𝒞_α}, ordered by (α, C) ≤_T (β, D) iff α ≤ β
+  and D ⊆ C.
+* T is a tree whose α-th level is {α} × 𝒞_α. Indeed, for β ≥ α a component D
+  of L \ L_β is a convex subset of L \ L_α, so it lies in exactly one
+  component of L \ L_α.
+* These notions are absolute between V and any extension: ~_α is first-order
+  over (L, <, L_α), and no new elements of L appear.
+
+**Proof of Theorem 5.** Suppose, towards a contradiction, that a colouring
+c ∈ V of [L]³ has no red set of type ω·2+1 and no blue n-set (n ≥ 3).
+
+*Case A: some 𝒞_α is uncountable.*
+
+1. Pick one point s_C in each component C ∈ 𝒞_α, and let S be the set of
+   these points.
+2. Two distinct points of S are separated by a point of L_α, since otherwise
+   they lie in the same component.
+3. So s ↦ {d ∈ L_α : d < s} is strictly increasing from S into the cuts of
+   the countable set L_α, ordered by inclusion.
+4. Fix an enumeration k : L_α → ω. The map sending a cut K to
+   Σ_{d ∈ K} 2^{−k(d)} is strictly increasing. So S is isomorphic to an
+   uncountable set of reals.
+5. Theorem 1 applied to S, with c restricted to [S]³, gives the contradiction.
+
+*Case B: every 𝒞_α is countable.*
+
+1. *T has no uncountable branch in V.* Let ((α, C_α))_{α<ω₁} be a branch.
+   * Put S = {l_α : l_α ∈ C_α}.
+   * If l_α ∉ C_α, then C_{α+1} = C_α.
+   * Suppose S were countable, say S ⊆ L_γ. We show by induction on
+     α ∈ [γ, ω₁) that C_α = C_γ.
+     * Successor step: l_α ∉ S because α ≥ γ, so l_α ∉ C_α, so
+       C_{α+1} = C_α.
+     * Limit step λ: every l_η ∈ C_γ with η < λ has η ≥ γ, hence
+       l_η ∈ C_η = C_γ and l_η ∈ S, which is impossible. So C_γ ∩ L_λ = ∅.
+       Thus C_γ is a convex subset of L \ L_λ that meets C_λ ⊆ C_γ, so
+       C_λ = C_γ.
+   * Now any x ∈ C_γ has the form l_ξ with ξ ≥ γ, so l_ξ ∈ C_ξ = C_γ and
+     l_ξ ∈ S, a contradiction. So C_γ = ∅, which is absurd. Hence S is
+     uncountable.
+   * For l_α ∈ S, the component C_{α+1} lies entirely on one side of l_α.
+   * Suppose uncountably many l_α ∈ S have C_{α+1} to their right. For two
+     such α < β, l_β ∈ C_β ⊆ C_{α+1}, so l_α < l_β. This embeds ω₁ into L.
+   * Otherwise uncountably many have C_{α+1} to their left, and symmetrically
+     ω₁* embeds into L. Both are impossible.
+2. *Specialise T.* T has height ω₁, because every L \ L_α is nonempty. It has
+   countable levels and, by step 1, no uncountable branch, so it is an
+   Aronszajn tree. By [BMR70], the poset of finite partial maps p : T → ω
+   that are injective on chains is c.c.c. Let H be a generic filter and
+   f = ⋃H. By density f is total, and T = ⋃_{k<ω} f⁻¹(k) with each f⁻¹(k) an
+   antichain.
+3. *Add MA_ω₁ + Axiom W.* In V[H] let P be the proper forcing of (C1), and G
+   generic over V[H]. Then V[H][G] ⊨ MA_ω₁ + Axiom W, and
+   ω₁^{V[H][G]} = ω₁^V, since c.c.c. followed by proper preserves ω₁.
+4. *In V[H][G], T has no uncountable branch.* Such a branch would meet some
+   antichain f⁻¹(k) twice.
+5. *In V[H][G], L contains no copy of ω₁.* Let (x_ν)_{ν<ω₁} be increasing in
+   L.
+   * Fix α. All but countably many x_ν avoid the countable set L_α.
+   * For those ν, let C_α(ν) ∈ 𝒞_α be the component containing x_ν. The map
+     ν ↦ C_α(ν) is non-decreasing into the countable linear order 𝒞_α.
+   * A non-decreasing ω₁-sequence in a countable linear order is eventually
+     constant. Its values occupy countably many consecutive intervals of
+     ω₁, and since cf(ω₁) > ω one of them is unbounded. Let D_α be the
+     eventual value.
+   * For α < β, eventually x_ν ∈ D_β ∩ D_α, so D_β ⊆ D_α.
+   * Hence ((α, D_α))_{α<ω₁} is an uncountable branch of T, contradicting
+     step 4.
+   * Symmetrically, L contains no copy of ω₁*.
+6. *Conclude in V[H][G].* L is still uncountable, so it is a real order of
+   size ℵ₁. By Lemma 2′ the agreement graph of a bijection e : ω₁ → L is
+   simply wondrous. Exactly as in §4.5 steps 5–6, (C2) yields a red subset of
+   L of type ω·2+1 or a blue n-subset.
+7. *Back to V.* By Lemma 3 for arbitrary orders, applied to the two-step
+   forcing, this contradicts the assumption on c. ∎
+
 ---
 
 ## 5. Scope and limits
@@ -450,14 +574,14 @@ extension by (C1):
 * **[P] Not a solution of #70.** The problem asks for all countable β; we
   reach β ≤ ω·2+1. The first open cell is (β, n) = (ω·2+2, 4) in both
   readings.
-* **[P] Generality.** Theorem 1 applies to every uncountable set of reals.
-  Hence it applies to every linear order that contains one. Orders containing
-  ω₁ are covered by [Jo18] directly.
-* **[H] General real orders.** We do not claim Theorem 1 for arbitrary real
-  orders or non-special linear orders, for instance Aronszajn lines. The
-  argument needs the order to keep, in the forcing extension, the splitting
-  property of Lemma 1 for uncountable subsets. For subsets of ℝ that is
-  automatic; in general we have not checked it.
+* **[P] Generality.** Theorem 1 covers every uncountable set of reals, and
+  Theorem 5 every real order (no ω₁, no ω₁*). The relation is inherited by
+  every linear order containing such a suborder. Orders containing ω₁ are
+  covered by [Jo18] directly.
+* **[H] Other non-special orders.** We do not claim the result for non-special
+  linear orders that embed ω₁* but neither ω₁ nor any real suborder. Jones
+  [Jo00, p. 4] notes, after Baumgartner, that such "real orders" in the wider
+  sense exist.
 * **[H] Non-special trees.** [Jo08] Problem 2 for arbitrary non-special trees
   remains open as far as we know. The agreement-graph idea fails there.
   Suppose f maps a wondrous graph into a tree T so that edges go to increasing
@@ -472,6 +596,11 @@ extension by (C1):
 
 * **[Bl81]** A. Blass, *A partition theorem for perfect sets*, Proc. Amer.
   Math. Soc. 82 (1981), 271–277. DOI 10.1090/S0002-9939-1981-0609665-0.
+* **[BMR70]** J. E. Baumgartner, J. Malitz, W. Reinhardt, *Embedding trees in
+  the rationals*, Proc. Nat. Acad. Sci. U.S.A. 67 (1970), 1748–1753. It shows
+  that a tree of size ℵ₁ without uncountable branches is specialised by a
+  c.c.c. poset of finite partial specialising maps. See also T. Jech, *Set
+  Theory* (3rd ed., 2003), Ch. 16, on MA_ℵ₁ and special Aronszajn trees.
 * **[BH73]** J. Baumgartner, A. Hajnal, *A proof (involving Martin's axiom) of
   a partition relation*, Fund. Math. 78 (1973), 193–203.
 * **[Er87]** P. Erdős, *Some problems on finite and infinite graphs*, Logic and
