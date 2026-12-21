@@ -8,6 +8,10 @@ reading where 𝔠 is the order type of the real line. That case was open for
 n ≥ 5. After it, the open part of the problem is the same in both readings:
 β ≥ ω·2+2 and n ≥ 4.
 
+Separately, Theorem 4 shows that in the real-line reading the problem holds
+for every β and every n when the colouring has the Baire property, for
+instance when it is Borel.
+
 **Labels.** Every step carries one of:
 
 * **[P]** — proved in this note (*demostrado*);
@@ -110,6 +114,27 @@ uncountable subset order-isomorphic to a set of reals.
 **Corollary 2 [P].** In both readings, Erdős Problem #70 has a positive answer
 for all β ≤ ω·2+1 and all 2 ≤ n < ω. The unresolved region is, in both
 readings, exactly β ≥ ω·2+2 and n ≥ 4.
+
+**Corollary 2′ [P, using C1, C2 and Jo00 Thm 3].** For a set X ⊆ ℝ the
+following are equivalent:
+
+* (i) X is uncountable;
+* (ii) X → (ω+1, 4)³;
+* (iii) X → (ω+ω+1, n)³ for every n < ω.
+
+**Theorem 4 (definable colourings) [P, using Bl81].** Let [ℝ]³ = K₀ ∪ K₁,
+where K₀ has the Baire property. Here [ℝ]³ is identified with
+{(x, y, z) ∈ ℝ³ : x < y < z} with the subspace topology; Borel sets have the
+Baire property. Then one of the following holds:
+
+* some perfect set Q ⊆ ℝ has [Q]³ ⊆ K₀;
+* for every n < ω, some n-element S ⊆ ℝ has [S]³ ⊆ K₁.
+
+Consequently, for such a colouring #70 holds in reading R for **every**
+countable β and every n. Any counterexample to #70 in reading R must
+therefore be a colouring without the Baire property; for instance, it cannot
+be Borel. This is an easy consequence of Blass's perfect-set theorem; we have
+not found it stated in the literature.
 
 **Theorem 3 (transfer principle) [P, using C2].** Let β < ω₁ and n < ω. Suppose
 some forcing notion that preserves ω₁ forces the following: for every
@@ -305,7 +330,94 @@ Lemma 5.1] and [BH73].
   first cell (ω·2+2, 4) is [Jo18] Question 1 in reading C. In reading R it
   is the real-line analogue of the same question. ∎
 
-### 4.6 Proof of Theorem 3 and the remark on Question 9
+**Corollary 2′, proof [P].**
+
+* (i) ⇒ (iii) is Theorem 1.
+* (iii) ⇒ (ii) is trivial, since a red set of type ω·2+1 contains one of type
+  ω+1.
+* (ii) ⇒ (i): a countable X is the union of countably many singletons. Each
+  singleton has no strictly increasing ω-sequence, so X has countable
+  character, i.e. X ↛ (ω)¹_ω. [Jo00, Theorem 3, p. 8] reads: "Let X be an
+  order and κ be an infinite cardinal. If X ↛ (cf κ)¹_κ, then
+  X ↛ (κ+1, 4)³. In particular, if X has countable character, then
+  X ↛ (ω+1, 4)³." ∎
+
+### 4.6 Proof of Theorem 4 (definable colourings)
+
+Let C = 2^ω with the product topology and the lexicographic order. For
+distinct a, b ∈ C, let Δ(a, b) be the least k with a(k) ≠ b(k).
+
+**What we use from [Bl81] [C].**
+
+1. *Mycielski step* (p. 271): "if [ℝ]ⁿ ... is partitioned into finitely many
+   pieces that have the Baire property, then their intersections with [P]ⁿ
+   are open in [P]ⁿ for some perfect P."
+2. *Cantor set inside P* (p. 271): "every perfect subset of ℝ has a subset (a
+   generalized Cantor set) homeomorphic to C via an order-preserving map".
+3. *Skew trees* (p. 273): "Every perfect tree has a perfect skew subtree".
+   Here *skew* means that no two forks are at the same level.
+4. *Patterns* (p. 273). For an n-set {a₀ < … < a_{n−1}} of paths through a
+   skew tree, its pattern is "the linear ordering p of {1, …, n − 1} given by
+   i p j ⟺ Δ(a_{i−1}, a_i) is in a lower level than Δ(a_{j−1}, a_j)".
+5. *Reduction to patterns* (p. 273): "to prove the theorem, it suffices to
+   find a perfect subtree T′ such that the partition class of an n-element
+   subset of (T′) depends only on its pattern. In fact, it suffices to show
+   that, for any finite open partition of [(T)]ⁿ and any fixed pattern p,
+   there is a perfect subtree T′ such that all n-element subsets of (T′)
+   with the given pattern p lie in the same partition class, for we can then
+   repeat the construction for each p in turn."
+6. *Polarized Theorem, case r = 1* (p. 274): "Let the collection of all n-sets
+   in T be partitioned into finitely many open pieces. Then there exist
+   perfect trees T′ ⊆ T such that all n-sets in T′ with pattern p lie in the
+   same piece of the partition."
+
+**Proof [P].**
+
+1. *Reduce to a perfect tree.* By item 1 there is a perfect P ⊆ ℝ on which
+   K₀ ∩ [P]³ and K₁ ∩ [P]³ are relatively open. By item 2, P contains a set
+   P′ that is homeomorphic to C via an order-preserving map. Order-preserving
+   maps preserve both the triples and their order type. So we may work with a
+   perfect tree T ⊆ 2^{<ω} whose set of paths is P′. By item 3, T may be
+   taken skew, and the restricted partition is still open.
+2. *Two patterns.* For n = 3 there are two patterns:
+   * p_A: Δ(a₀, a₁) is below Δ(a₁, a₂);
+   * p_B: Δ(a₀, a₁) is above Δ(a₁, a₂).
+
+   They cannot be equal: if Δ(a₀,a₁) = Δ(a₁,a₂) = k, then a₀ < a₁ < a₂ forces
+   a₁(k) = 1 and a₁(k) = 0.
+3. *Canonical subtree.* Apply item 6 to p_A, and then to p_B inside the
+   resulting subtree (item 5). This gives a perfect skew subtree T″ in which
+   all triples of pattern p_A have one colour c_A, and all triples of pattern
+   p_B have one colour c_B. Let Q be its set of paths, viewed in ℝ through the
+   order-preserving homeomorphism. Q is perfect.
+4. *A splitting formula.* If x₁ < … < x_m are paths, then
+   Δ(x_i, x_j) = min_{i ≤ l < j} Δ(x_l, x_{l+1}) for i < j. Write
+   d_l = Δ(x_l, x_{l+1}).
+   * If d₁ < d₂ < … < d_{m−1}, then every triple x_i < x_j < x_k has
+     Δ(x_i, x_j) = d_i < d_j = Δ(x_j, x_k), so pattern p_A.
+   * If d₁ > … > d_{m−1}, then every triple has
+     Δ(x_i, x_j) = d_{j−1} > d_{k−1} = Δ(x_j, x_k), so pattern p_B.
+5. *Both patterns have arbitrarily large sets in T″.*
+   * For p_A: pick a fork t₁. Let x₁ pass through its left child. Above its
+     right child pick a fork t₂, and let x₂ pass through the left child of t₂.
+     Continue in this way. The splitting levels then increase.
+   * For p_B: nest forks to the left instead. Pick a fork s₁ and let x_m pass
+     through its right child. Above its left child pick a fork s₂ and let
+     x_{m−1} pass through the right child of s₂. Continue in this way.
+6. *Both patterns red.* If c_A = c_B = 0, then [Q]³ ⊆ K₀.
+7. *Some pattern blue.* If c_A = 1 or c_B = 1, then step 5 gives, for every n,
+   an n-subset of Q all of whose triples have that pattern, hence lie in K₁.
+8. *Countable types.* Q contains a copy of every countable order type.
+   * Q is the set of paths through the perfect tree T″. Send each path to the
+     sequence of left/right choices it makes at the forks it meets. This is
+     an order isomorphism of Q onto C.
+   * In C, the eventually-zero sequences other than 0^∞ form a countable
+     dense order without endpoints. By Cantor's theorem it is isomorphic to
+     ℚ, and every countable linear order embeds in ℚ.
+9. *Conclusion.* In the case of step 6, Q contains red sets of every
+   countable type β. In the case of step 7, blue n-sets exist for every n. ∎
+
+### 4.7 Proof of Theorem 3 and the remark on Question 9
 
 **Theorem 3, proof [P].**
 
@@ -358,6 +470,8 @@ extension by (C1):
 
 ## 6. References
 
+* **[Bl81]** A. Blass, *A partition theorem for perfect sets*, Proc. Amer.
+  Math. Soc. 82 (1981), 271–277. DOI 10.1090/S0002-9939-1981-0609665-0.
 * **[BH73]** J. Baumgartner, A. Hajnal, *A proof (involving Martin's axiom) of
   a partition relation*, Fund. Math. 78 (1973), 193–203.
 * **[Er87]** P. Erdős, *Some problems on finite and infinite graphs*, Logic and
