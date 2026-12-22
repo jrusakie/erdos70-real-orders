@@ -102,7 +102,7 @@ No issue is fatal or major.
   - Uncountable sets of reals and real orders are non-special. For sets of reals this is Lemma 0's argument; for real orders, [Jo00, p. 3] says they have uncountable character.
   - So [Jo08] (a) and (b) already give (ω·2+1, 4)³ and (ω+m, n)³ for all of them.
   - The new content of Theorems 1 and 5 is exactly the relations (ω·2, n)³ and (ω·2+1, n)³ for n ≥ 5.
-  - In Corollary 2′, (i) ⇔ (ii) already follows from [Jo08](a) together with Lemma 0 and [Jo00, Thm 3]. Only (iii) is new.
+  - In Corollary 2′, (i) ⇔ (ii) already follows from [Jo08] (a) together with Lemma 0 and [Jo00, Thm 3]. Only (iii) is new.
   - §2 says this for λ, but not for the general classes.
 - **Fix.** Add one sentence after Theorem 1, one after Theorem 5, and one in Corollary 2′.
 
@@ -262,7 +262,7 @@ All cases go through.
 - The trivial cases β ≤ 2 and n ≤ 2.
 - Only σ restricted to f[ω₁] is used.
 
-**2. Lemma 0**, and the remark that (ω·2, 4)³ follows from [Jo08](a). The [FC] tag itself is unverified.
+**2. Lemma 0**, and the remark that (ω·2, 4)³ follows from [Jo08] (a). The [FC] tag itself is unverified.
 
 **3. §4.1.**
 - The [P] check that simply wondrous implies wondrous.
