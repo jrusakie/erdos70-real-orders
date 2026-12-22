@@ -1,6 +1,6 @@
 # Erdős Problem #70: (ω·2+1, n)³ for every real order and every uncountable set of reals, and every β for definable colourings
 
-Juan Rusakiewicz (@jrusakie), with AI assistance. 21 December 2026.
+Juan Rusakiewicz Serna (@jrusakie), with AI assistance. 21 December 2026.
 
 **Status of this note.** This note gives partial results. It does **not**
 settle Erdős Problem #70. We use the reading in which 𝔠 is the order type λ

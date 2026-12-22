@@ -75,7 +75,7 @@ proof, which has not been formalised.
 
 ## Credits
 
-Juan Rusakiewicz (@jrusakie), with AI assistance (Claude, Anthropic). All of
+Juan Rusakiewicz Serna (@jrusakie), with AI assistance (Claude, Anthropic). All of
 the wondrous-graph machinery is due to Albin L. Jones. The forcing behind
 Axiom T is due to Stevo Todorčević. The reflection transfer for β ≤ ω·2 was
 formalised earlier by contributors to open-math-agents.
